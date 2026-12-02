@@ -66,7 +66,7 @@ function List({ section }: { section: OffersSection }) {
             {section.items.map((it, i) => (
               <li key={`${it.name}-${i}`} className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 border-b border-on-forest/15 py-4">
                 <span className="font-medium">{it.name}</span>
-                <span className="font-medium whitespace-nowrap tabular-nums">{it.price ? formatPrice(it.price, it.from) : ""}</span>
+                <span className="font-display text-[1.15em] font-medium whitespace-nowrap tabular-nums">{it.price ? formatPrice(it.price, it.from) : ""}</span>
                 {it.note ? <span className="col-span-2 mt-1 max-w-[52ch] text-small text-on-forest-2">{it.note}</span> : null}
               </li>
             ))}

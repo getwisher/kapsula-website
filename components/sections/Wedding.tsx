@@ -94,7 +94,7 @@ function Groups({ section, b }: { section: WeddingSection; b: Builder }) {
                         <span className={`block font-medium transition-colors ${on ? "text-ink" : "text-ink-2"}`}>{it.name}</span>
                         {it.note ? <span className="mt-0.5 block text-small text-ink-3">{it.note}</span> : null}
                       </span>
-                      <span className="text-right font-medium whitespace-nowrap tabular-nums sm:order-last sm:min-w-24">
+                      <span className="text-right font-display text-[1.15em] font-medium whitespace-nowrap tabular-nums sm:order-last sm:min-w-24">
                         {formatPrice(it.price, it.from)}
                         {n > 1 ? <span className="block text-small font-normal text-ink-3">× {n}</span> : null}
                       </span>
@@ -137,7 +137,7 @@ function Groups({ section, b }: { section: WeddingSection; b: Builder }) {
                         <span className={`block font-medium transition-colors ${on ? "text-ink" : "text-ink-2"}`}>{it.name}</span>
                         {it.note ? <span className="mt-0.5 block text-small text-ink-3">{it.note}</span> : null}
                       </span>
-                      <span className={`font-medium whitespace-nowrap tabular-nums transition-colors ${on ? "text-ink" : "text-ink-3"}`}>{formatPrice(it.price, it.from)}</span>
+                      <span className={`font-display text-[1.15em] font-medium whitespace-nowrap tabular-nums transition-colors ${on ? "text-ink" : "text-ink-3"}`}>{formatPrice(it.price, it.from)}</span>
                     </label>
                   )}
                 </li>
@@ -313,7 +313,7 @@ function Receipt({ section, b }: { section: WeddingSection; b: Builder }) {
                       {c.n > 1 ? <span className="text-on-night-2"> × {c.n}</span> : null}
                     </span>
                     <span aria-hidden className="min-w-6 flex-1 -translate-y-[0.3em] border-b border-dotted border-on-night/35" />
-                    <span className="font-medium whitespace-nowrap tabular-nums">{formatPrice(c.item.price * c.n, c.item.from)}</span>
+                    <span className="font-display text-[1.15em] font-medium whitespace-nowrap tabular-nums">{formatPrice(c.item.price * c.n, c.item.from)}</span>
                   </li>
                 ))}
               </ul>

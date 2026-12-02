@@ -187,7 +187,7 @@ function ServiceLine({ c, priceId }: { c: ProofSection["cases"][number]; priceId
     <div>
       <p className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <span className="font-medium">{c.service}</span>
-        <span className="font-medium whitespace-nowrap tabular-nums">{formatPrice(c.price, c.from)}</span>
+        <span className="font-display text-[1.15em] font-medium whitespace-nowrap tabular-nums">{formatPrice(c.price, c.from)}</span>
       </p>
       {priceId ? (
         <PriceTabLink

@@ -98,11 +98,6 @@ export function HeroStage({ section }: { section: HeroSection }) {
               <span style={{ ["--i" as string]: i }}>
                 {i > 0 ? " " : null}
                 {l}
-                {i === lines.length - 1 && section.place ? (
-                  <span className="align-baseline font-sans text-[0.32em] font-medium tracking-[0.01em] text-ink-2">
-                    , {section.place}
-                  </span>
-                ) : null}
               </span>
             </span>
           ))}
@@ -152,7 +147,7 @@ export function HeroStage({ section }: { section: HeroSection }) {
                     </span>
                     <span className="mt-1 flex items-baseline gap-3 text-small text-ink-2 md:mt-0">
                       <span className="hidden lg:inline">{o.offer.name}</span>
-                      <span className="font-medium whitespace-nowrap text-ink tabular-nums md:text-body">{formatPrice(o.offer.price, o.offer.from)}</span>
+                      <span className="font-display text-[1.05em] font-medium whitespace-nowrap text-ink tabular-nums md:text-[1.3rem]">{formatPrice(o.offer.price, o.offer.from)}</span>
                       <ArrowDownRight
                         aria-hidden
                         className={`hidden size-5 shrink-0 self-center transition-[transform,color] duration-500 ease-expo md:block ${on ? "translate-x-0.5 translate-y-0.5 text-gold" : "text-ink-3"}`}

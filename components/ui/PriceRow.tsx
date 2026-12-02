@@ -37,7 +37,7 @@ export function PriceRow({
       }`}
     >
       <span className="font-medium">{name}</span>
-      <span className="font-medium whitespace-nowrap tabular-nums">
+      <span className="font-display text-[1.15em] font-medium whitespace-nowrap tabular-nums">
         {time ? <span className={`mr-3 text-small font-normal ${t.note}`}>{time}</span> : null}
         {formatPrice(price, from)}
       </span>

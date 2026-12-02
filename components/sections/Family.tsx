@@ -64,7 +64,7 @@ export function Family({ section }: { section: FamilySection }) {
                 <span className="mt-0.5 block text-small text-ink-3">{section.lesson.note}</span>
                 <span className="mt-2 block text-small font-medium text-accent">{section.lesson.label}</span>
               </span>
-              <span className="flex items-center gap-3 font-medium whitespace-nowrap tabular-nums">
+              <span className="flex items-center gap-3 font-display text-[1.15em] font-medium whitespace-nowrap tabular-nums">
                 {formatPrice(section.lesson.price)}
                 <ArrowDownRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" strokeWidth={1.75} />
               </span>
