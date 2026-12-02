@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+/* ------------------------------------------------------------------
+   Токены «Капсулы красоты». Цвета — в app/theme.css (правит редактор /edit),
+   здесь — шрифты, размеры, радиусы, фирменная арка и связка цветов с Tailwind.
+   ------------------------------------------------------------------ */
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-on-accent: var(--on-accent);
+  --color-gold: var(--gold);
+  --color-forest: var(--forest);
+  --color-on-forest: var(--on-forest);
+  --color-on-forest-2: var(--on-forest-2);
+  --color-on-photo: var(--on-photo);
+
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* 5 размеров на весь сайт */
+  --text-display: clamp(3rem, 7.6vw, 7rem);
+  --text-display--line-height: 0.92;
+  --text-title: clamp(2.375rem, 5.2vw, 4.25rem);
+  --text-title--line-height: 1;
+  --text-lead: clamp(1.125rem, 1.7vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.45;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-soft: 12px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* У Cormorant по умолчанию старинные цифры (прыгают по высоте): для цен и рейтинга — ровные */
+  .font-display {
+    --tw-numeric-figure: lining-nums;
+    font-variant-numeric: lining-nums;
+  }
+  /* Фирменная фигура: арка, как зеркала в зелёных рамах в студии. Только у главных фото. */
+  .arch {
+    /* по вертикали радиус = половина ширины; для кадра 3:4 это 37.5% высоты, 4:5 — 40% */
+    border-radius: 50% 50% var(--radius-soft) var(--radius-soft) / var(--arch-v, 37.5%) var(--arch-v, 37.5%) var(--radius-soft) var(--radius-soft);
+    overflow: hidden;
+  }
+  @media (min-width: 768px) {
+    .arch-md {
+      border-radius: 50% 50% var(--radius-soft) var(--radius-soft) / var(--arch-v, 37.5%) var(--arch-v, 37.5%) var(--radius-soft) var(--radius-soft);
+      overflow: hidden;
+    }
+  }
+  /* Тонкая золотая линия: единственное место, где живёт золото */
+  .gold-rule {
+    height: 1px;
+    background: var(--gold);
+  }
+  .card-surface {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-soft);
+    box-shadow:
+      0 1px 2px rgb(var(--shadow-tint) / 0.05),
+      0 16px 36px -24px rgb(var(--shadow-tint) / 0.35);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .scrim-bottom {
+    background: linear-gradient(to top, rgb(var(--scrim) / 0.88) 0%, rgb(var(--scrim) / 0.55) 38%, rgb(var(--scrim) / 0) 72%);
+  }
+}
+
+/* Первый экран: CSS-анимации, чтобы не ждать JS */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+/* Индикатор набора в чате помощника */
+@keyframes chat-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat-dot {
+    animation: chat-dot 1.2s var(--ease-soft) infinite;
+    animation-delay: calc(var(--i, 0) * 160ms);
+  }
+  .rise {
+    animation: rise 0.9s var(--ease-soft) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+  }
+  .settle {
+    animation: settle 1.6s var(--ease-soft) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

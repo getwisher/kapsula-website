@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+
+# misc
+.DS_Store
+*.tsbuildinfo
+
+# deploy
+.vercel
+
+# env — реальные ключи не коммитим, примеры оставляем
+.env*
+!.env*.example
+
+# рабочие скриншоты версий — в репозитории только docs/
+screenshots/

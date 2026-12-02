@@ -1,0 +1,44 @@
+/* Цвета сайта. Файл перезаписывает редактор /edit — можно править и руками.
+   Светлая тема — :root, тёмная — блок prefers-color-scheme: dark. */
+
+:root {
+  --paper: #e6e3de;
+  --card: #f2f0ec;
+  --tint: #ead8d3;
+  --ink: #1b201c;
+  --ink-2: #444a45;
+  --ink-3: #585d57;
+  --line: #cbc6be;
+  --accent: #2d4533;
+  --accent-deep: #203326;
+  --on-accent: #f3f1ec;
+  --gold: #957842;
+  --forest: #26382b;
+  --on-forest: #efece5;
+  --on-forest-2: #bfc6ba;
+  --on-photo: #f7f4ef;
+  --scrim: 16 20 17;
+  --shadow-tint: 44 50 42;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131714;
+    --card: #1a1f1b;
+    --tint: #2b2325;
+    --ink: #eeebe5;
+    --ink-2: #c4c3bb;
+    --ink-3: #a09f97;
+    --line: #2f3530;
+    --accent: #aac5a6;
+    --accent-deep: #c3d8bf;
+    --on-accent: #132016;
+    --gold: #c9ae75;
+    --forest: #1f3226;
+    --on-forest: #efece5;
+    --on-forest-2: #b3bcae;
+    --on-photo: #f7f4ef;
+    --scrim: 8 10 9;
+    --shadow-tint: 0 0 0;
+  }
+}
